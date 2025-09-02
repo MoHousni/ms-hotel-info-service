@@ -7,12 +7,10 @@ import lombok.Setter;
 @Setter
 public class View {
 
-  // Remove the auto-generated id field, use viewId as the primary key
-  private Long   viewId;  // This is now the primary key
+  private Long   viewId;
   private String view;
   private Long   roomId;
 
-  // Convenience method to get the ID (for consistency)
   public Long getId() {
     return viewId;
   }

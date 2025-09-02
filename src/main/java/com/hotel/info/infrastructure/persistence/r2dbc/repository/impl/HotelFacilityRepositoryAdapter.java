@@ -31,7 +31,7 @@ public class HotelFacilityRepositoryAdapter implements HotelFacilityRepository {
   @Override
   public Flux<HotelFacility> saveAll(Set<HotelFacility> hotelFacilities) {
     return Flux.fromIterable(hotelFacilities)
-               .concatMap(this::save) // Process sequentially to avoid deadlocks
+               .concatMap(this::save) 
                .onErrorContinue((error, hotelFacility) ->
                                     log.warn("Failed to save hotel-facility association, continuing: {}", error.getMessage()));
   }

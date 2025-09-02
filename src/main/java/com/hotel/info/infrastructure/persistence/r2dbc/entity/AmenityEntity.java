@@ -12,7 +12,7 @@ import org.springframework.data.relational.core.mapping.Table;
 public class AmenityEntity {
   @Id
   @Column(value = "amenities_id")
-  private Long       amenitiesId;  // Using external amenities_id as primary key
+  private Long       amenitiesId;
   private String name;
   private Integer sort;
 

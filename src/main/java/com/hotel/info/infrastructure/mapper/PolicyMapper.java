@@ -7,8 +7,8 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface PolicyMapper {
-  Policy toModel(PolicyEntity hotelPhotoEntity);
-  PolicyEntity toEntity(Policy hotelPhoto);
-  Set<PolicyEntity> toEntitiesSet(Set<Policy> hotelPhotos);
-  Set<Policy> toModelSet(Set<PolicyEntity> hotelPhotoEntities);
+  Policy toModel(PolicyEntity policyEntity);
+  PolicyEntity toEntity(Policy policy);
+  Set<PolicyEntity> toEntitiesSet(Set<Policy> policies);
+  Set<Policy> toModelSet(Set<PolicyEntity> policyEntities);
 }

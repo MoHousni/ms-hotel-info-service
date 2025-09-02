@@ -15,7 +15,7 @@ import org.springframework.data.relational.core.mapping.Table;
 @AllArgsConstructor
 public class HotelFacilityEntity {
 
-  // Composite primary key - no separate ID needed
+  
   @Column(value = "hotel_id")
   private Long hotelId;
   @Column(value = "facility_id")

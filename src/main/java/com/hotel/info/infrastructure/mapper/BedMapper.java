@@ -7,8 +7,8 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface BedMapper {
-  Bed toModel(BedEntity hotelPhotoEntity);
-  BedEntity toEntity(Bed hotelPhoto);
-  Set<BedEntity> toEntitiesSet(Set<Bed> hotelPhotos);
-  Set<Bed> toModelSet(Set<BedEntity> hotelPhotoEntities);
+  Bed toModel(BedEntity bedEntity);
+  BedEntity toEntity(Bed bed);
+  Set<BedEntity> toEntitiesSet(Set<Bed> beds);
+  Set<Bed> toModelSet(Set<BedEntity> bedEntities);
 }

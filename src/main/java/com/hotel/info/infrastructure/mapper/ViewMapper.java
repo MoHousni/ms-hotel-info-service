@@ -7,8 +7,8 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface ViewMapper {
-  View toModel(ViewEntity hotelPhotoEntity);
-  ViewEntity toEntity(View hotelPhoto);
-  Set<ViewEntity> toEntitiesSet(Set<View> hotelPhotos);
-  Set<View> toModelSet(Set<ViewEntity> hotelPhotoEntities);
+  View toModel(ViewEntity viewEntity);
+  ViewEntity toEntity(View view);
+  Set<ViewEntity> toEntitiesSet(Set<View> views);
+  Set<View> toModelSet(Set<ViewEntity> viewEntities);
 }

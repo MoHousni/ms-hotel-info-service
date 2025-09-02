@@ -10,11 +10,9 @@ import lombok.Setter;
 @Getter
 @Setter
 public class Facility {
-  // Remove the auto-generated id field, use facilityId as the primary key
-  private Long facilityId;  // This is now the primary key
+  private Long facilityId;
   private String name;
 
-  // Convenience method to get the ID (for consistency)
   public Long getId() {
     return facilityId;
   }

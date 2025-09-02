@@ -17,7 +17,7 @@ public class HotelEntity {
 
   @Id
   @Column(value = "hotel_id")
-  private Long                     hotelId;  // Using external hotel_id as primary key
+  private Long                     hotelId;  
   @Column(value = "cupid_id")
   private Long                     cupidId;
   @Column("hotel_name")

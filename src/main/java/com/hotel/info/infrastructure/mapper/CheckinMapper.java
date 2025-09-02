@@ -8,9 +8,9 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface CheckinMapper {
-  Checkin toModel(CheckinEntity hotelPhotoEntity);
-  CheckinEntity toEntity(Checkin hotelPhoto);
-  Set<CheckinEntity> toEntitiesSet(Set<Checkin> hotelPhotos);
-  Set<Checkin> toModelSet(Set<CheckinEntity> hotelPhotoEntities);
+  Checkin toModel(CheckinEntity checkinEntity);
+  CheckinEntity toEntity(Checkin checkin);
+  Set<CheckinEntity> toEntitiesSet(Set<Checkin> checkins);
+  Set<Checkin> toModelSet(Set<CheckinEntity> checkinEntities);
   Checkin toModel(ExternalCheckinDto externalCheckinDto);
 }

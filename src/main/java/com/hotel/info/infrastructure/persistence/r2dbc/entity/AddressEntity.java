@@ -12,7 +12,7 @@ import org.springframework.data.relational.core.mapping.Table;
 public class AddressEntity {
 
   @Id
-  private Long        hotelId;  // Using hotel_id as primary key (one-to-one relationship)
+  private Long        hotelId;  
   @Transient
   private HotelEntity hotelEntity;
   private String      address;

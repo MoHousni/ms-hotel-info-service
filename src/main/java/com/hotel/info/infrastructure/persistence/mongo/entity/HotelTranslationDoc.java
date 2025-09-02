@@ -15,7 +15,7 @@ public class HotelTranslationDoc {
   private Long hotelId;
   private String language;
 
-  // Using Map to store the flexible translated data
+  
   private Map<String, Object> translatedData;
 
   private Instant createdAt;

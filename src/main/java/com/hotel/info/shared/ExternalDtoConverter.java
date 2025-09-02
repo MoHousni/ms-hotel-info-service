@@ -37,7 +37,7 @@ public class ExternalDtoConverter {
     }
 
     Hotel hotel = Hotel.builder()
-                       .hotelId(externalDto.getHotelId())  // Use external hotel_id as primary key
+                       .hotelId(externalDto.getHotelId())  
                        .cupidId(externalDto.getCupidId())
                        .mainImageTh(externalDto.getMainImageTh())
                        .hotelName(externalDto.getHotelName())
@@ -63,32 +63,32 @@ public class ExternalDtoConverter {
                        .importantInfo(externalDto.getImportantInfo())
                        .build();
 
-    // Convert address
+    
     if (externalDto.getAddress() != null) {
       hotel.setAddress(convertToAddress(externalDto.getAddress(), externalDto.getHotelId()));
     }
 
-    // Convert checkin
+    
     if (externalDto.getCheckin() != null) {
       hotel.setCheckin(convertToCheckin(externalDto.getCheckin(), externalDto.getHotelId()));
     }
 
-    // Convert facilities
+    
     if (!CollectionUtils.isEmpty(externalDto.getFacilities())) {
       hotel.setFacilities(convertToFacilities(externalDto.getFacilities()));
     }
 
-    // Convert policies
+    
     if (!CollectionUtils.isEmpty(externalDto.getPolicies())) {
       hotel.setPolicies(convertToPolicies(externalDto.getPolicies(), externalDto.getHotelId()));
     }
 
-    // Convert rooms
+    
     if (!CollectionUtils.isEmpty(externalDto.getRooms())) {
       hotel.setRooms(convertToRooms(externalDto.getRooms(), externalDto.getHotelId()));
     }
 
-    // Convert hotel photos
+    
     if (!CollectionUtils.isEmpty(externalDto.getPhotos())) {
       hotel.setPhotos(convertToHotelPhotos(externalDto.getPhotos(), externalDto.getHotelId()));
     }
@@ -116,7 +116,7 @@ public class ExternalDtoConverter {
                              .specialInstructions(externalDto.getSpecialInstructions())
                              .build();
 
-    // Convert instructions
+    
     if (!CollectionUtils.isEmpty(externalDto.getInstructions())) {
       Set<Instruction> instructions = externalDto.getInstructions().stream()
                                                  .map(this::convertToInstruction)
@@ -161,7 +161,7 @@ public class ExternalDtoConverter {
 
   private Room convertToRoom(ExternalRoomDto externalDto, Long hotelId) {
     Room room = new Room();
-    room.setRoomId(externalDto.getRoomId());  // Use external room_id as primary key
+    room.setRoomId(externalDto.getRoomId());  
     room.setHotelId(hotelId);
     room.setRoomName(externalDto.getRoomName());
     room.setDescription(externalDto.getDescription());
@@ -172,22 +172,22 @@ public class ExternalDtoConverter {
     room.setMaxOccupancy(externalDto.getMaxOccupancy());
     room.setBedRelation(externalDto.getBedRelation());
 
-    // Convert bed types
+    
     if (!CollectionUtils.isEmpty(externalDto.getBedTypes())) {
       room.setBedTypes(convertToBeds(externalDto.getBedTypes(), externalDto.getRoomId()));
     }
 
-    // Convert room amenities
+    
     if (!CollectionUtils.isEmpty(externalDto.getRoomAmenities())) {
       room.setRoomAmenities(convertToAmenities(externalDto.getRoomAmenities(), externalDto.getRoomId()));
     }
 
-    // Convert room views
+    
     if (!CollectionUtils.isEmpty(externalDto.getViews())) {
       room.setViews(convertToViews(externalDto.getViews(), externalDto.getRoomId()));
     }
 
-    // Convert room photos
+    
     if (!CollectionUtils.isEmpty(externalDto.getPhotos())) {
       room.setPhotos(convertToRoomPhotos(externalDto.getPhotos(), externalDto.getRoomId()));
     }
@@ -212,7 +212,7 @@ public class ExternalDtoConverter {
     return externalDtos.stream()
                        .map(dto -> {
                          Amenity amenity = new Amenity();
-                         amenity.setAmenitiesId(dto.getAmenitiesId());  // Use external amenities_id as primary key
+                         amenity.setAmenitiesId(dto.getAmenitiesId());  
                          amenity.setRoomId(roomId);
                          amenity.setName(dto.getName());
                          amenity.setSort(dto.getSort());
@@ -225,7 +225,7 @@ public class ExternalDtoConverter {
     return externalDtos.stream()
                        .map(dto -> {
                          View view = new View();
-                         view.setViewId(dto.getViewId());  // Use external view_id as primary key
+                         view.setViewId(dto.getViewId());  
                          view.setRoomId(roomId);
                          view.setView(dto.getView());
                          return view;

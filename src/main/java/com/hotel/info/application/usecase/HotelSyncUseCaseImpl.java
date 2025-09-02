@@ -172,7 +172,7 @@ public class HotelSyncUseCaseImpl implements HotelSyncUseCase {
   }
 
   private Mono<Void> saveAllUniqueAmenitiesAndViews(List<Hotel> hotels) {
-    // Extract all unique amenities and views from all rooms
+    
     Set<Amenity> allAmenities = hotels.stream()
                                       .filter(hotel -> hotel.getRooms() != null)
                                       .flatMap(hotel -> hotel.getRooms().stream())
@@ -214,16 +214,16 @@ public class HotelSyncUseCaseImpl implements HotelSyncUseCase {
     return createOrUpdateHotelProperties(hotel)
         .onErrorResume(error -> {
           log.error("Failed to process hotel {}: {}", hotel.getHotelId(), error.getMessage());
-          // Try to save hotel basic info only as fallback
+          
           return saveFallbackHotelData(hotel, error);
         });
   }
 
   private Mono<Hotel> createOrUpdateHotelProperties(Hotel hotel) {
-    // Use separate smaller transactions to avoid large transaction failures
+    
     return hotelRepository.save(hotel)
                           .flatMap(savedHotel ->
-                                       // Save related entities in separate transactions
+                                       
                                        Mono.when(
                                            saveHotelRelatedDataSafely(savedHotel),
                                            saveRoomsSafely(savedHotel)
@@ -255,7 +255,7 @@ public class HotelSyncUseCaseImpl implements HotelSyncUseCase {
                           .doOnSuccess(saved -> log.info("Successfully saved hotel {} in fallback mode", saved.getHotelId()))
                           .onErrorResume(fallbackError -> {
                             log.error("Even fallback failed for hotel {}: {}", hotel.getHotelId(), fallbackError.getMessage());
-                            return Mono.just(hotel); // Return original hotel to continue processing
+                            return Mono.just(hotel); 
                           });
   }
 
@@ -294,7 +294,7 @@ public class HotelSyncUseCaseImpl implements HotelSyncUseCase {
       return Mono.empty();
     }
 
-    // Only create associations for facilities that should already exist
+    
     Set<HotelFacility> hotelFacilities = facilities.stream()
                                                    .map(facility -> new HotelFacility(hotel.getHotelId(), facility.getFacilityId()))
                                                    .collect(Collectors.toSet());
@@ -304,7 +304,7 @@ public class HotelSyncUseCaseImpl implements HotelSyncUseCase {
                                                        .onErrorResume(error -> {
                                                          log.warn("Failed to create hotel-facility association for hotel {} and facility {}: {}",
                                                                   hf.getHotelId(), hf.getFacilityId(), error.getMessage());
-                                                         return Mono.just(hf); // Continue processing other associations
+                                                         return Mono.just(hf); 
                                                        }))
                .count()
                .doOnSuccess(count -> log.debug("Saved {} facility associations for hotel ID: {}", count, hotel.getHotelId()))
@@ -317,7 +317,7 @@ public class HotelSyncUseCaseImpl implements HotelSyncUseCase {
       return Mono.empty();
     }
 
-    // Only create associations for facilities that should already exist
+    
     Set<RoomView> roomViews = views.stream()
                                               .map(view -> new RoomView(view.getViewId(), room.getRoomId()))
                                               .collect(Collectors.toSet());
@@ -327,7 +327,7 @@ public class HotelSyncUseCaseImpl implements HotelSyncUseCase {
                                                        .onErrorResume(error -> {
                                                          log.warn("Failed to create room-view association for room {} and view {}: {}",
                                                                   rv.getRoomId(), rv.getViewId(), error.getMessage());
-                                                         return Mono.just(rv); // Continue processing other associations
+                                                         return Mono.just(rv); 
                                                        }))
                .count()
                .doOnSuccess(count -> log.debug("Saved {} view associations for room ID: {}", count, room.getRoomId()))
@@ -341,7 +341,7 @@ public class HotelSyncUseCaseImpl implements HotelSyncUseCase {
       return Mono.empty();
     }
 
-    // Only create associations for facilities that should already exist
+    
     Set<RoomAmenity> roomAmenities = amenities.stream()
                                           .map(amenity -> new RoomAmenity(amenity.getAmenitiesId(), room.getRoomId()))
                                           .collect(Collectors.toSet());
@@ -351,7 +351,7 @@ public class HotelSyncUseCaseImpl implements HotelSyncUseCase {
                                                   .onErrorResume(error -> {
                                                     log.warn("Failed to create room-amenity association for room {} and amenity {}: {}",
                                                              ra.getRoomId(), ra.getAmenitiesId(), error.getMessage());
-                                                    return Mono.just(ra); // Continue processing other associations
+                                                    return Mono.just(ra); 
                                                   }))
                .count()
                .doOnSuccess(count -> log.debug("Saved {} amenity associations for room ID: {}", count, room.getRoomId()))
@@ -406,7 +406,7 @@ public class HotelSyncUseCaseImpl implements HotelSyncUseCase {
                                                 .flatMap(this::saveAllRoomPropertiesSafely)
                                                 .onErrorResume(error -> {
                                                   log.warn("Failed to save room properties for room {}: {}", room.getRoomId(), error.getMessage());
-                                                  return Mono.just(room); // Continue with other rooms
+                                                  return Mono.just(room); 
                                                 }));
   }
 

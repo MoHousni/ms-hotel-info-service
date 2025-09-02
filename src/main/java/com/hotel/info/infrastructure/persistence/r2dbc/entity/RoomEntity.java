@@ -14,7 +14,7 @@ import org.springframework.data.relational.core.mapping.Table;
 public class RoomEntity {
   @Id
   @Column("room_id")
-  private Long roomId;  // Using external room_id as primary key
+  private Long roomId;  
   private Long hotelId;
   @Transient
   private HotelEntity hotel;

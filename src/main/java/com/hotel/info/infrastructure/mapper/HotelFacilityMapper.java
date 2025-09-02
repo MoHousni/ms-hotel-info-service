@@ -7,8 +7,8 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface HotelFacilityMapper {
-  HotelFacility toModel(HotelFacilityEntity hotelPhotoEntity);
-  HotelFacilityEntity toEntity(HotelFacility hotelPhoto);
-  Set<HotelFacilityEntity> toEntitiesSet(Set<HotelFacility> hotelPhotos);
-  Set<HotelFacility> toModelSet(Set<HotelFacilityEntity> hotelPhotoEntities);
+  HotelFacility toModel(HotelFacilityEntity hotelFacilityEntity);
+  HotelFacilityEntity toEntity(HotelFacility hotelFacility);
+  Set<HotelFacilityEntity> toEntitiesSet(Set<HotelFacility> hotelFacilities);
+  Set<HotelFacility> toModelSet(Set<HotelFacilityEntity> hotelFacilityEntities);
 }

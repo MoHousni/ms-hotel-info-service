@@ -7,8 +7,8 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface AddressMapper {
-  Address toModel(AddressEntity hotelPhotoEntity);
+  Address toModel(AddressEntity addressEntity);
   AddressEntity toEntity(Address address);
-  Set<AddressEntity> toEntitiesSet(Set<Address> hotelPhotos);
-  Set<Address> toModelSet(Set<AddressEntity> hotelPhotoEntities);
+  Set<AddressEntity> toEntitiesSet(Set<Address> addresses);
+  Set<Address> toModelSet(Set<AddressEntity> addressEntities);
 }

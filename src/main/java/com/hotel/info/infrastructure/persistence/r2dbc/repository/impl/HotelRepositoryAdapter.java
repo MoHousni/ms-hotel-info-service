@@ -80,7 +80,7 @@ public class HotelRepositoryAdapter implements HotelRepository {
     var spec = databaseClient.sql(upsertSql)
                              .bind("hotelId", hotel.getHotelId());
 
-    // Handle nullable fields properly
+    
     spec = bindNullable(spec, "cupidId", hotel.getCupidId());
     spec = bindNullable(spec, "hotelName", hotel.getHotelName());
     spec = bindNullable(spec, "mainImageTh", hotel.getMainImageTh());

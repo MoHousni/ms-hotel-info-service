@@ -14,7 +14,7 @@ import org.springframework.data.relational.core.mapping.Table;
 public class CheckinEntity {
 
   @Id
-  private Long                   hotelId;  // Using hotel_id as primary key (one-to-one relationship)
+  private Long                   hotelId;  
   @Transient
   private HotelEntity            hotel;
   private String                 checkinStart;

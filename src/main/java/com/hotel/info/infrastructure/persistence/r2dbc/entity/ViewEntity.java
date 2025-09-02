@@ -10,6 +10,6 @@ import org.springframework.data.relational.core.mapping.Table;
 public class ViewEntity {
   @Id
   @Column("view_id")
-  private Long   viewId;  // Using external view_id as primary key
+  private Long   viewId;  
   private String     view;
 }

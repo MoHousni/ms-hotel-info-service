@@ -6,8 +6,8 @@ import lombok.Data;
 @Data
 public class Room {
 
-  // Remove the auto-generated id field, use roomId as the primary key
-  private Long         roomId;  // This is now the primary key
+  
+  private Long         roomId;  
   private String       roomName;
   private String       description;
   private Integer      roomSizeSquare;
@@ -22,7 +22,7 @@ public class Room {
   private Set<RoomPhoto> photos;
   private Set<View>      views;
 
-  // Convenience method to get the ID (for consistency)
+  
   public Long getId() {
     return roomId;
   }

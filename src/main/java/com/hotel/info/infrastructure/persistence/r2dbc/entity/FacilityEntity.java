@@ -13,6 +13,6 @@ public class FacilityEntity {
 
   @Id
   @Column("facility_id")
-  private Long   facilityId;  // Using external facility_id as primary key
+  private Long   facilityId;  
   private String name;
 }
