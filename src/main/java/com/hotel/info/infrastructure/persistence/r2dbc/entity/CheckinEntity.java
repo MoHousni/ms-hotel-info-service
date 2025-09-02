@@ -14,16 +14,14 @@ import org.springframework.data.relational.core.mapping.Table;
 public class CheckinEntity {
 
   @Id
-  private Long        id;
-  @Column(value = "hotel_id")
-  private Long hotelId;
+  private Long                   hotelId;  // Using hotel_id as primary key (one-to-one relationship)
   @Transient
-  private HotelEntity hotel;
-  private String      checkinStart;
-  private String      checkinEnd;
-  private String           checkout;
+  private HotelEntity            hotel;
+  private String                 checkinStart;
+  private String                 checkinEnd;
+  private String                 checkout;
   @Transient
   private Set<InstructionEntity> instructions;
   @Column(value = "special_instructions")
-  private String           specialInstructions;
+  private String                 specialInstructions;
 }

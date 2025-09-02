@@ -9,12 +9,13 @@ spring:
     password: admin
     pool:
       enabled: true
-      initial-size: 5
-      max-size: 20
+      initial-size: 3          # Reduced from 5 to limit concurrent connections
+      max-size: 10             # Reduced from 20 to prevent too many concurrent transactions
       max-idle-time: 30m
-      max-acquire-time: 60s
-      max-create-connection-time: 60s
+      max-acquire-time: 10s    # Reduced from 60s to fail faster
+      max-create-connection-time: 10s  # Reduced from 60s
       validation-query: SELECT 1
+      max-life-time: 60m
 
     # For database management tools and migrations
     datasource:
@@ -68,3 +69,6 @@ app:
 
 server:
   port: 8082
+logging:
+  file:
+    name: hotel-info

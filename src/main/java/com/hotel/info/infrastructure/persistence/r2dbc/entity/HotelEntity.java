@@ -16,9 +16,8 @@ import org.springframework.data.relational.core.mapping.Table;
 public class HotelEntity {
 
   @Id
-  private Long                     id;
   @Column(value = "hotel_id")
-  private Long                     hotelId;
+  private Long                     hotelId;  // Using external hotel_id as primary key
   @Column(value = "cupid_id")
   private Long                     cupidId;
   @Column("hotel_name")

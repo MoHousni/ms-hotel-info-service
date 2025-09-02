@@ -11,10 +11,9 @@ import org.springframework.data.relational.core.mapping.Table;
 @Setter
 public class InstructionEntity {
   @Id
-  private Long id;
   @Column("instruction_id")
-  private Long instructionId;
-  @Column("checkin_id")
-  private Long checkinId;
+  private Long instructionId;  // Using external instruction_id as primary key
+  @Column("checkin_hotel_id")
+  private Long checkinHotelId;  // Reference to hotel (since checkin is 1:1 with hotel)
   private String instruction;
 }

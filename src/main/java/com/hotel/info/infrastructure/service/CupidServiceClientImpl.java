@@ -5,7 +5,7 @@ import com.hotel.info.domain.model.entity.Review;
 import com.hotel.info.domain.port.outbound.service.CupidServiceClient;
 import com.hotel.info.infrastructure.dto.ExternalHotelDto;
 import com.hotel.info.infrastructure.dto.ExternalReviewDto;
-import com.hotel.info.infrastructure.mapper.HotelMapper;
+import com.hotel.info.infrastructure.mapper.ExternalDtoConverter;
 import com.hotel.info.infrastructure.mapper.ReviewMapper;
 import java.util.List;
 import java.util.Map;
@@ -21,14 +21,15 @@ import reactor.core.publisher.Mono;
 @Slf4j
 public class CupidServiceClientImpl implements CupidServiceClient {
 
-  private final WebClient    cupidWebClient;
-  private final HotelMapper  hotelMapper;
-  private final ReviewMapper reviewMapper;
+  private final WebClient            cupidWebClient;
+  private final ReviewMapper         reviewMapper;
+  private final ExternalDtoConverter externalDtoConverter;
 
-  public CupidServiceClientImpl(WebClient cupidWebClient, HotelMapper hotelMapper, ReviewMapper reviewMapper) {
+
+  public CupidServiceClientImpl(WebClient cupidWebClient, ReviewMapper reviewMapper, ExternalDtoConverter externalDtoConverter) {
     this.cupidWebClient = cupidWebClient;
-    this.hotelMapper = hotelMapper;
     this.reviewMapper = reviewMapper;
+    this.externalDtoConverter = externalDtoConverter;
   }
   @Override
   public Mono<Hotel> retrieveHotelProperties(Long id) {
@@ -37,7 +38,7 @@ public class CupidServiceClientImpl implements CupidServiceClient {
                                                                                                      .doOnNext(body -> log.warn("4xx Response body for ID {}: {}", id, body))
                                                                                                      .then(Mono.empty()))
                          .onStatus(HttpStatusCode::is5xxServerError, clientResponse -> Mono.error(new RuntimeException("External API error")))
-                         .bodyToMono(ExternalHotelDto.class).map(hotelMapper::toHotel);
+                         .bodyToMono(ExternalHotelDto.class).map(externalDtoConverter::convertToHotel);
   }
 
   @Override

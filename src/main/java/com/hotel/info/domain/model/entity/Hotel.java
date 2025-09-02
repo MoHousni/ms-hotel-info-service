@@ -14,8 +14,8 @@ import lombok.Setter;
 @Builder
 public class Hotel {
 
-  private Long          id;
-  private Long          hotelId;
+  // Remove the auto-generated id field, use hotelId as the primary key
+  private Long          hotelId;  // This is now the primary key
   private Long          cupidId;
   private String        mainImageTh;
   private String        hotelName;
@@ -47,4 +47,12 @@ public class Hotel {
   private Set<Room>     rooms;
   private Set<Review>   reviews;
 
+  // Convenience method to get the ID (for consistency)
+  public Long getId() {
+    return hotelId;
+  }
+
+  public void setId(Long id) {
+    this.hotelId = id;
+  }
 }

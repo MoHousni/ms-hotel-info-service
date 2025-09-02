@@ -12,8 +12,7 @@ import org.springframework.data.relational.core.mapping.Table;
 public class FacilityEntity {
 
   @Id
-  private Long   id;
   @Column("facility_id")
-  private Long   facilityId;
+  private Long   facilityId;  // Using external facility_id as primary key
   private String name;
 }

@@ -10,7 +10,14 @@ import lombok.Setter;
 @Getter
 @Setter
 public class Instruction {
-  private Long id;
   private Long instructionId;
   private String instruction;
+
+  public Long getId() {
+    return instructionId;
+  }
+
+  public void setId(Long id) {
+    this.instructionId = id;
+  }
 }

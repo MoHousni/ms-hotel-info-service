@@ -2,25 +2,61 @@ package com.hotel.info.infrastructure.persistence.r2dbc.repository.impl;
 
 import com.hotel.info.domain.model.entity.Address;
 import com.hotel.info.domain.port.outbound.repository.AddressRepository;
-import com.hotel.info.infrastructure.mapper.AddressMapper;
-import com.hotel.info.infrastructure.persistence.r2dbc.entity.AddressEntity;
-import com.hotel.info.infrastructure.persistence.r2dbc.repository.AddressR2dbcRepository;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.r2dbc.core.DatabaseClient;
 import org.springframework.stereotype.Repository;
 import reactor.core.publisher.Mono;
 
 @Repository
+@Slf4j
 public class AddressRepositoryAdapter implements AddressRepository {
 
-  private final AddressR2dbcRepository addressR2dbcRepository;
-  private final AddressMapper addressMapper;
+  private final DatabaseClient databaseClient;
 
-  public AddressRepositoryAdapter(AddressR2dbcRepository addressR2dbcRepository, AddressMapper addressMapper) {this.addressR2dbcRepository = addressR2dbcRepository;
-    this.addressMapper = addressMapper;
+  public AddressRepositoryAdapter(DatabaseClient databaseClient) {
+    this.databaseClient = databaseClient;
   }
 
-  @Override
+  private DatabaseClient.GenericExecuteSpec bindNullable(DatabaseClient.GenericExecuteSpec spec, String parameter, Object value) {
+    if (value == null) {
+      return spec.bindNull(parameter, Object.class);
+    } else {
+      return spec.bind(parameter, value);
+    }
+  }
+
+@Override
   public Mono<Address> save(Address address) {
-    AddressEntity addressEntity = addressMapper.toEntity(address);
-    return addressR2dbcRepository.save(addressEntity).map(addressMapper::toModel);
+    return upsertAddress(address)
+        .doOnSuccess(a -> log.debug("Successfully saved/updated address for hotel ID: {}", a.getHotelId()))
+        .doOnError(error -> log.error("Failed to save address for hotel ID: {}", address.getHotelId(), error));
+  }
+
+  private Mono<Address> upsertAddress(Address address) {
+    String upsertSql = """
+        INSERT INTO Address (hotel_id, address, city, state, country, postal_code) 
+        VALUES (:hotelId, :address, :city, :state, :country, :postalCode)
+        ON CONFLICT (hotel_id) 
+        DO UPDATE SET 
+            address = EXCLUDED.address,
+            city = EXCLUDED.city,
+            state = EXCLUDED.state,
+            country = EXCLUDED.country,
+            postal_code = EXCLUDED.postal_code
+        """;
+
+    var spec = databaseClient.sql(upsertSql)
+                             .bind("hotelId", address.getHotelId());
+
+    spec = bindNullable(spec, "address", address.getAddress());
+    spec = bindNullable(spec, "city", address.getCity());
+    spec = bindNullable(spec, "state", address.getState());
+    spec = bindNullable(spec, "country", address.getCountry());
+    spec = bindNullable(spec, "postalCode", address.getPostalCode());
+
+    return spec.fetch()
+               .rowsUpdated()
+               .then(Mono.just(address));
+
   }
 }
